@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unc’s Pizza · Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* Colors sampled by eye from uncspizza.com. Adjust here if the brand hex codes differ. */
+:root{--mar:#6a1b20;--mar2:#3f0d11;--cream:#f1e4c8;--tan:#d9b878;--red:#c8321f;--grn:#4f8a3a;--ink:#2a0d0f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 80% at 50% 0,var(--mar),var(--mar2));background-attachment:fixed;color:var(--cream);font:600 15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;overflow-x:hidden}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:.22}
+#bg span{position:absolute;bottom:-40px;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(300deg)}}
+.app{position:relative;width:100%;max-width:480px;padding:16px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+h1,h2,.hd{font-family:Oswald,Impact,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0}
+h2{font-size:26px}
+.wm{font:400 84px/1 Yellowtail,cursive;color:var(--cream);margin-top:8px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.tag{font:700 15px Oswald,sans-serif;letter-spacing:.18em;color:var(--tan);margin:0 0 14px}
+.screen{display:none;width:100%;flex-direction:column;align-items:center;gap:12px}
+.screen.on{display:flex;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.frame{width:100%;padding:3px;border-radius:20px;background:linear-gradient(120deg,var(--tan),var(--red),var(--tan),var(--cream),var(--tan));background-size:300% 300%;animation:fr 6s linear infinite;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+@keyframes fr{to{background-position:300% 0}}
+.card{background:var(--cream);color:var(--ink);border-radius:17px;padding:16px;width:100%;display:flex;flex-direction:column;gap:10px;text-align:left}
+.tabs{display:flex;border:2px solid var(--mar);border-radius:12px;overflow:hidden}
+.tabs button{flex:1;padding:10px;border:0;background:none;font:700 16px Oswald,sans-serif;letter-spacing:.08em;color:var(--mar);cursor:pointer;text-transform:uppercase}
+.tabs button.on{background:var(--mar);color:var(--cream)}
+input[type=email],input[type=password],input[type=text]{width:100%;padding:13px;border-radius:10px;border:2px solid #cdb98f;background:#fffaf0;color:var(--ink);font:inherit;font-size:16px}
+input:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chk{display:flex;gap:9px;font-size:13px;align-items:flex-start}.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--red)}
+.su{display:none}.signup .su{display:flex}.signup input.su{display:block}
+#err{min-height:20px;margin:0;font-size:14px;color:#a3201a}#err.ok{color:var(--grn)}
+.btn{border:0;border-radius:12px;padding:14px 20px;font:700 20px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);background:var(--red);box-shadow:0 5px 0 #7d1d10;cursor:pointer;width:100%;position:relative;overflow:hidden;touch-action:manipulation}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #7d1d10}.btn:disabled{opacity:.6}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:gl 3.5s infinite}
+@keyframes gl{60%,100%{left:140%}}
+.ghost{background:none;color:var(--cream);border:2px solid var(--tan);box-shadow:none;font-size:16px;padding:10px}.ghost::after{display:none}
+.lnk{background:none;border:0;color:var(--mar);font:inherit;text-decoration:underline;cursor:pointer;align-self:center}
+.foot{font-size:12px;color:var(--tan);margin:8px 0 0}
+.bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ib{background:none;border:2px solid var(--tan);color:var(--cream);border-radius:10px;min-width:42px;height:42px;font-size:17px;cursor:pointer;padding:0 10px}
+.seg{display:flex;width:100%;border:2px solid var(--tan);border-radius:12px;overflow:hidden}
+.seg button{flex:1;padding:9px;background:none;border:0;color:var(--tan);font:700 16px Oswald,sans-serif;letter-spacing:.08em;cursor:pointer;text-transform:uppercase}
+.seg button.on{background:var(--tan);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.gc{background:var(--cream);color:var(--ink);border:0;border-radius:16px;padding:14px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;box-shadow:0 6px 0 rgba(0,0,0,.28);font:inherit;min-height:158px}
+.gc:active{transform:translateY(3px)}
+.gc .ge{font-size:38px}.gc b{font:700 18px Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mar)}
+.gc small{font-size:12px;color:#5a4636;font-weight:600;line-height:1.3}.gc i{margin-top:auto;font-style:normal;font-size:12px;color:var(--red);font-weight:700}
+.hud{width:100%;display:flex;justify-content:space-around}.hud div{display:flex;flex-direction:column;font-size:11px;color:var(--tan);text-transform:uppercase;letter-spacing:.1em}
+.hud b{font:700 28px Oswald,sans-serif;color:var(--cream);letter-spacing:.03em}
+.stage{position:relative;width:100%;display:flex;justify-content:center}
+#cv{width:320px;max-width:100%;aspect-ratio:320/440;background:linear-gradient(#5a1519,#3a0b0e);border:3px solid var(--tan);border-radius:14px;touch-action:none;display:none}
+#dom{display:none;width:100%;gap:8px}
+#dom.mem{grid-template-columns:repeat(4,1fr)}#dom.holes{grid-template-columns:repeat(3,1fr);gap:10px}
+.mc{aspect-ratio:1;border:0;border-radius:12px;font:700 28px Oswald,sans-serif;cursor:pointer;background:linear-gradient(var(--red),#8f2214);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.mc small{font:700 10px system-ui,sans-serif;line-height:1.1;color:var(--ink);padding:0 2px}.mc.up{background:var(--cream);color:var(--ink)}.mc.ok{outline:3px solid var(--tan)}
+.hole{aspect-ratio:1;border:0;border-radius:50%;background:radial-gradient(#2a0709,#4a0f13);box-shadow:inset 0 6px 12px #000;font-size:44px;cursor:pointer;touch-action:manipulation}
+.hole.on{animation:pop .2s}@keyframes pop{from{transform:scale(.5)}}
+#ps{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(40,8,10,.82);font:700 34px Oswald,sans-serif;letter-spacing:.1em;border-radius:14px;z-index:3}
+#ps[hidden]{display:none}
+.score{font:700 88px/1 Oswald,sans-serif;color:var(--tan)}
+.note{font-size:12px;color:var(--tan);margin:0}
+.pl{width:100%;text-align:left;display:flex;justify-content:space-between;border-bottom:1px solid #cdb98f;padding:6px 0}
+.emailonly .tabs,.emailonly #pw,.emailonly #fp{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main class="app">
+
+<!-- LOGIN (always the first screen) -->
+<section class="screen on" id="auth">
+  <div class="wm">Unc’s</div><p class="tag">DETROIT-STYLE PIZZERIA</p>
+  <div class="frame"><div class="card" id="ac">
+    <div class="tabs"><button id="tl" class="on">Log in</button><button id="ts">Sign up</button></div>
+    <input id="em" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+    <input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password">
+    <input id="nk" class="su" type="text" placeholder="Nickname (optional)" maxlength="16" aria-label="Nickname">
+    <label class="chk su"><input type="checkbox" id="mk"><span>Email me Unc’s news and offers (optional).</span></label>
+    <p id="err" role="alert"></p>
+    <button class="btn" id="go">Log in</button>
+    <button class="lnk" id="fp">Forgot password?</button>
+  </div></div>
+  <p class="foot">Unofficial game demo made for Unc’s Pizza.</p>
+</section>
+
+<!-- EMAIL VERIFICATION -->
+<section class="screen" id="verify">
+  <div class="wm" style="font-size:60px">Unc’s</div>
+  <div class="frame"><div class="card" style="text-align:center">
+    <h2 style="color:var(--mar)">Check your inbox</h2>
+    <p style="margin:0">We sent a verification link to <b id="vm"></b>. Open it, then tap the button below. Check spam if you don’t see it.</p>
+    <p id="verr" role="alert" style="min-height:20px;margin:0;font-size:14px;color:#a3201a"></p>
+    <button class="btn" id="vd">I’ve verified</button>
+    <button class="btn ghost" id="vr" style="color:var(--mar);border-color:var(--mar)">Resend email</button>
+    <button class="lnk" id="vo">Use a different email</button>
+  </div></div>
+</section>
+
+<!-- GAME HUB -->
+<section class="screen" id="hub">
+  <div class="bar"><span class="hd" id="hi" style="font-size:20px"></span><span><button class="ib" id="mu" aria-label="Sound">🔊</button> <button class="ib" id="pr" aria-label="Profile">👤</button></span></div>
+  <div class="wm" style="font-size:56px">Unc’s</div>
+  <h2>Pick a game</h2>
+  <div class="seg" id="seg"><button class="on" data-d="0">Normal</button><button data-d="1">Medium</button><button data-d="2">Hard</button></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" id="qr">Scan the QR code on your table any time to play again.</p>
+  <a class="btn ghost" href="https://uncspizza.com/" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Explore the menu</a>
+</section>
+
+<!-- PLAY -->
+<section class="screen" id="play">
+  <div class="bar"><button class="ib" id="bk">← Games</button><span><button class="ib" id="mu2" aria-label="Sound">🔊</button> <button class="ib" id="pz" aria-label="Pause">⏸</button></span></div>
+  <div class="hud"><div><span id="la"></span><b id="ha">0</b></div><div><span id="lb"></span><b id="hb">0</b></div><div><span id="lc"></span><b id="hc">0</b></div></div>
+  <div class="stage"><canvas id="cv" width="640" height="880"></canvas><div id="dom"></div><div id="ps" hidden>Paused</div></div>
+  <p class="note" id="tip"></p>
+</section>
+
+<!-- END -->
+<section class="screen" id="end">
+  <h2>Thanks for playing at Unc’s Pizza!</h2>
+  <div class="score" id="fs">0</div><p id="fb" class="hd" style="font-size:18px;color:var(--tan)"></p>
+  <button class="btn" id="ag">Play again</button>
+  <button class="btn ghost" id="bh">All games</button>
+  <a class="btn ghost" href="https://uncspizza.com/" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Explore the menu</a>
+</section>
+
+<!-- PROFILE -->
+<section class="screen" id="prof">
+  <h2>Your profile</h2>
+  <div class="frame"><div class="card">
+    <b id="pe"></b><div id="pbs"></div>
+    <button class="btn" id="lo">Log out</button>
+  </div></div>
+  <button class="btn ghost" id="pb">Back to games</button>
+</section>
+</main>
+
+<script type="module">
+/* ===== SETUP (edit these) ===== */
+const FB={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"}; // Firebase console > Project settings > Your apps > Web app
+const PREVIEW=false; // true = developer-only bypass to test games before Firebase exists. Keep false for customers.
+const AUTH_MODE="email"; // "email" = demo login with email only (kept on this device). Change to "firebase" after adding the keys above.
+const SHOW_QR=true;  // show the "scan the table QR" note on the game hub
+const U="https://www.gstatic.com/firebasejs/10.12.2/";
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const show=id=>$$(".screen").forEach(e=>e.classList.toggle("on",e.id===id));
+let F={},auth,db,user,prof={scores:{},nick:""},D=0,muted=false,AC,paused=false,raf,iv,cur,mode="login",ctl=null;
+const DN=["Normal","Medium","Hard"];
+for(let i=0;i<14;i++){const s=document.createElement("span");s.textContent=["🍕","🧀","🍅","🌿"][i%4];s.style.cssText=`left:${i*7.3%100}%;animation-duration:${14+i%5*3}s;animation-delay:${-i*1.7}s;font-size:${18+i%4*8}px`;$("#bg").appendChild(s)}
+if(!SHOW_QR)$("#qr").remove();
+
+/* ===== SOUND ===== */
+const au=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}};
+function tone(f,d=.12,t="triangle",v=.18,at=0){if(muted||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+at;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d)}
+const sfx={ok:()=>tone(660,.1),bad:()=>{tone(150,.3,"sawtooth",.15);navigator.vibrate&&navigator.vibrate(60)},win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,"triangle",.2,i*.1))};
+const mute=()=>{muted=!muted;$("#mu").textContent=$("#mu2").textContent=muted?"🔇":"🔊"};
+$("#mu").onclick=$("#mu2").onclick=mute;
+
+/* ===== AUTH (real Firebase) ===== */
+const MSG={"auth/invalid-credential":"Wrong email or password.","auth/invalid-login-credentials":"Wrong email or password.","auth/user-not-found":"No account with that email.","auth/wrong-password":"Wrong email or password.","auth/email-already-in-use":"That email already has an account. Try logging in.","auth/weak-password":"Use a password with at least 6 characters.","auth/invalid-email":"Enter a valid email.","auth/too-many-requests":"Too many tries. Please wait a bit.","auth/network-request-failed":"Network problem. Check your connection."};
+const say=(t,ok)=>{const e=$("#err");e.textContent=t;e.className=ok?"ok":""};
+const setMode=m=>{mode=m;$("#ac").classList.toggle("signup",m==="signup");$("#tl").classList.toggle("on",m==="login");$("#ts").classList.toggle("on",m==="signup");$("#go").textContent=m==="login"?"Log in":"Create account";$("#pw").autocomplete=m==="login"?"current-password":"new-password";say("")};
+$("#tl").onclick=()=>setMode("login");$("#ts").onclick=()=>setMode("signup");
+const ready=()=>{if(auth)return true;say("Sign-in isn’t set up yet. Add the Firebase keys in index.html.");return false};
+$("#go").onclick=async()=>{au();if(AUTH_MODE==="email")return emailLogin();if(!ready())return;
+  const email=$("#em").value.trim(),pw=$("#pw").value;
+  if(!/^\S+@\S+\.\S+$/.test(email))return say("Enter a valid email.");
+  if(pw.length<6)return say("Password must be at least 6 characters.");
+  $("#go").disabled=true;say("");
+  try{
+    if(mode==="login")await F.signIn(auth,email,pw);
+    else{const c=await F.create(auth,email,pw);
+      try{await F.setDoc(F.doc(db,"users",c.user.uid),{email,nick:$("#nk").value.trim(),marketing:$("#mk").checked,created:Date.now(),scores:{}},{merge:true})}catch(e){}
+      try{await F.verify(c.user)}catch(e){}}
+  }catch(e){say(MSG[e.code]||"Something went wrong. Try again.")}
+  $("#go").disabled=false};
+$("#fp").onclick=async()=>{if(!ready())return;const email=$("#em").value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return say("Type your email above, then tap Forgot password.");
+  try{await F.reset(auth,email)}catch(e){if(e.code==="auth/network-request-failed")return say(MSG[e.code])}
+  say("If that email has an account, a reset link is on its way.",true)};
+$("#vd").onclick=async()=>{try{await user.reload();if(auth.currentUser.emailVerified){user=auth.currentUser;enter()}else $("#verr").textContent="Not verified yet. Open the link in the email first."}catch(e){$("#verr").textContent="Couldn’t check. Try again."}};
+$("#vr").onclick=async()=>{try{await F.verify(auth.currentUser);$("#verr").textContent="Sent again. Check your inbox."}catch(e){$("#verr").textContent=e.code==="auth/too-many-requests"?MSG[e.code]:"Couldn’t send. Try again later."}};
+$("#vo").onclick=()=>F.signOut(auth);
+$("#lo").onclick=async()=>{try{if(auth)await F.signOut(auth)}catch(e){}user=null;LS.set("uncs_user",null);prof={scores:{},nick:""};stop();show("auth")};
+
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function emailLogin(){const email=$("#em").value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email))return say("Enter a valid email.");
+  user={uid:email,email,nick:$("#nk").value.trim(),mk:$("#mk").checked};LS.set("uncs_user",user);enter()}
+function saveProf(){if(db&&user)F.setDoc(F.doc(db,"users",user.uid),{scores:prof.scores},{merge:true}).catch(()=>{});else if(user)LS.set("uncs_prof_"+user.email,prof)}
+async function enter(){
+  try{if(db){const s=await F.getDoc(F.doc(db,"users",user.uid));if(s.exists())prof=Object.assign({scores:{}},s.data())}else{const p=LS.get("uncs_prof_"+user.email);if(p)prof=Object.assign({scores:{}},p);if(user.nick)prof.nick=user.nick}}catch(e){}
+  $("#hi").textContent="Hi, "+(prof.nick||user.email.split("@")[0]);renderHub();show("hub")}
+
+(async function boot(){
+  if(PREVIEW){user={uid:"preview",email:"preview@local"};return enter()}
+  if(AUTH_MODE==="email"){$("#ac").classList.add("emailonly","signup");$("#go").textContent="Start playing";$("#em").placeholder="Your email to play";$(".foot").textContent="Demo: your email is saved on this device only. Unofficial game demo made for Unc’s Pizza.";
+    const u=LS.get("uncs_user");if(u&&u.email){user=u;return enter()}return}
+  if(FB.apiKey.startsWith("YOUR")){say("Setup needed: add your Firebase keys in index.html.");return}
+  try{
+    const[a,b,c]=await Promise.all([import(U+"firebase-app.js"),import(U+"firebase-auth.js"),import(U+"firebase-firestore.js")]);
+    const app=a.initializeApp(FB);auth=b.getAuth(app);db=c.getFirestore(app);
+    F={signIn:b.signInWithEmailAndPassword,create:b.createUserWithEmailAndPassword,verify:b.sendEmailVerification,reset:b.sendPasswordResetEmail,signOut:b.signOut,doc:c.doc,getDoc:c.getDoc,setDoc:c.setDoc};
+    b.onAuthStateChanged(auth,u=>{user=u;if(!u)show("auth");else if(!u.emailVerified){$("#vm").textContent=u.email;show("verify")}else enter()});
+  }catch(e){say("Couldn’t load sign-in. Check your connection and reload.")}
+})();
+
+/* ===== HUB ===== */
+const G=[{id:"catch",t:"Pizza Catch",d:"Catch toppings in your box. Dodge the burnt bits.",e:"🧀"},{id:"stack",t:"Pizza Stack",d:"Tap to drop boxes. Line them up perfectly.",e:"📦"},{id:"match",t:"Menu Match",d:"Match Unc’s menu favorites.",e:"🃏"},{id:"rush",t:"Slice Rush",d:"Tap the slices fast. Skip the burnt ones.",e:"🍕"}];
+function renderHub(){$("#grid").innerHTML=G.map(g=>`<button class="gc" data-g="${g.id}"><span class="ge">${g.e}</span><b>${g.t}</b><small>${g.d}</small><i>Best: ${prof.scores[g.id]||0}</i></button>`).join("");$$(".gc").forEach(b=>b.onclick=()=>{au();start(b.dataset.g)})}
+$$("#seg button").forEach(b=>b.onclick=()=>{D=+b.dataset.d;$$("#seg button").forEach(x=>x.classList.toggle("on",x===b))});
+$("#pr").onclick=()=>{$("#pe").textContent=user.email;$("#pbs").innerHTML=G.map(g=>`<div class="pl"><span>${g.t}</span><b>${prof.scores[g.id]||0}</b></div>`).join("");show("prof")};
+$("#pb").onclick=()=>{renderHub();show("hub")};
+
+/* ===== GAME ENGINE ===== */
+const cv=$("#cv"),cx=cv.getContext("2d"),dom=$("#dom");cx.scale(2,2);
+const px=e=>{const r=cv.getBoundingClientRect();return(e.clientX-r.left)/r.width*320};
+cv.addEventListener("pointermove",e=>ctl&&ctl.move&&ctl.move(px(e)));
+cv.addEventListener("pointerdown",e=>{if(!ctl)return;au();ctl.move&&ctl.move(px(e));ctl.tap&&ctl.tap()});
+addEventListener("keydown",e=>{if(ctl&&ctl.key&&$("#play").classList.contains("on")){if(e.code==="Space")e.preventDefault();ctl.key(e)}});
+addEventListener("blur",()=>{if(cur&&$("#play").classList.contains("on")&&!paused)$("#pz").click()});
+const setP=p=>{paused=p;$("#pz").textContent=p?"▶":"⏸";$("#ps").hidden=!p};
+$("#pz").onclick=()=>setP(!paused);
+function stop(){cancelAnimationFrame(raf);clearInterval(iv);ctl=null;setP(false)}
+$("#bk").onclick=()=>{stop();renderHub();show("hub")};$("#bh").onclick=()=>{renderHub();show("hub")};$("#ag").onclick=()=>start(cur);
+const setL=l=>{$("#la").textContent=l[0];$("#lb").textContent=l[1];$("#lc").textContent=l[2]};
+const hud=v=>{$("#ha").textContent=v[0];$("#hb").textContent=v[1];$("#hc").textContent=v[2]};
+function start(id){stop();cur=id;show("play");cv.style.display=dom.style.display="none";dom.className="";
+  ({catch:iCatch,stack:iStack,match:iMatch,rush:iRush})[id]()}
+function finish(sc){stop();const old=prof.scores[cur]||0,nb=sc>old;
+  if(nb){prof.scores[cur]=sc;saveProf()}
+  $("#fs").textContent=sc;$("#fb").textContent=nb&&sc>0?"New best score!":"Your best: "+old;sfx.win();show("end")}
+const box=(x,y,w,h,c)=>{cx.fillStyle=c;cx.fillRect(x,y,w,h);cx.fillStyle="rgba(0,0,0,.18)";cx.fillRect(x,y+h-4,w,4);cx.fillStyle="rgba(255,255,255,.4)";cx.fillRect(x,y,w,3)};
+
+/* Game 1: Pizza Catch */
+function iCatch(){
+  cv.style.display="block";setL(["Score","Lives","Level"]);$("#tip").textContent="Drag to move the box (or use ← →). Catch toppings, dodge 🔥 and 🧦.";
+  const s={x:160,w:[86,72,60][D],sc:0,l:3,t:0,sp:0,it:[],last:performance.now()},TOP=["🍅","🧀","🍄","🌿","🌶️","🥓"];
+  ctl={move:x=>{s.x=Math.max(s.w/2,Math.min(320-s.w/2,x))},key:e=>{if(e.key==="ArrowLeft")ctl.move(s.x-28);if(e.key==="ArrowRight")ctl.move(s.x+28)}};
+  const f=n=>{raf=requestAnimationFrame(f);const dt=Math.min(.05,(n-s.last)/1000);s.last=n;if(paused)return;
+    s.t+=dt;s.sp-=dt;
+    if(s.sp<=0){s.sp=Math.max(.3,[.8,.65,.5][D]-s.t*.008);const bad=Math.random()<[.2,.28,.36][D]+Math.min(.1,s.t*.001),r=Math.random();
+      s.it.push({e:bad?(r<.5?"🔥":"🧦"):r<.9?TOP[Math.random()*6|0]:"🍕",p:bad?-1:r>=.9?30:10,x:20+Math.random()*280,y:-20,v:([140,175,210][D]+s.t*3)*(.85+Math.random()*.3)})}
+    cx.clearRect(0,0,320,440);box(s.x-s.w/2,396,s.w,34,"#e9d3a3");cx.fillStyle="#6a1b20";cx.font="italic 700 15px Oswald,sans-serif";cx.textAlign="center";cx.fillText("Unc’s",s.x,419);
+    cx.font="28px serif";cx.textBaseline="middle";
+    for(let i=s.it.length-1;i>=0;i--){const o=s.it[i];o.y+=o.v*dt;cx.fillText(o.e,o.x,o.y);
+      if(o.y>380&&o.y<420&&Math.abs(o.x-s.x)<s.w/2+6){s.it.splice(i,1);
+        if(o.p<0){s.l--;sfx.bad();if(s.l<=0)return finish(s.sc)}else{s.sc+=o.p;o.p>10?tone(990,.2):sfx.ok()}}
+      else if(o.y>450)s.it.splice(i,1)}
+    cx.textBaseline="alphabetic";hud([s.sc,"❤".repeat(s.l),1+(s.t/12|0)])};
+  raf=requestAnimationFrame(f)}
+
+/* Game 2: Pizza Stack */
+function iStack(){
+  cv.style.display="block";setL(["Layers","Perfect","Best"]);$("#tip").textContent="Tap (or press space) to drop the box. Overhang gets cut off.";
+  const H=22,B=[{x:100,w:120}],COL=["#f1e4c8","#d9b878","#c8321f"];
+  let x=0,w=120,dir=1,sc=0,cmb=0,spd=[110,140,175][D],cam=0,last=performance.now();
+  const place=()=>{if(paused)return;const t=B[B.length-1],l=Math.max(x,t.x),r=Math.min(x+w,t.x+t.w);
+    if(r-l<3)return finish(sc);
+    if(Math.abs(x-t.x)<5){x=t.x;w=t.w;cmb++;tone(880,.15)}else{x=l;w=r-l;cmb=0;sfx.ok()}
+    B.push({x,w});sc++;spd+=6;if(dir>0)x=0;else x=320-w};
+  ctl={tap:place,key:e=>{if(e.code==="Space"||e.key==="Enter")place()}};
+  const f=n=>{raf=requestAnimationFrame(f);const dt=Math.min(.05,(n-last)/1000);last=n;if(paused)return;
+    x+=dir*spd*dt;if(x<0){x=0;dir=1}if(x+w>320){x=320-w;dir=-1}
+    cam+=(Math.max(0,(B.length-9)*H)-cam)*.12;cx.clearRect(0,0,320,440);
+    B.forEach((b,i)=>box(b.x,440-(i+1)*H+cam,b.w,H-2,COL[i%3]));
+    box(x,440-(B.length+1)*H+cam,w,H-2,"#fff4d6");
+    hud([sc,cmb,Math.max(sc,prof.scores.stack||0)])};
+  raf=requestAnimationFrame(f)}
+
+/* Game 3: Menu Match */
+const MF=[["💗","The Pink Room"],["🍝","Mama Fratelli"],["🥓","Meat Sweats"],["🍗","Chicken Parm"],["🌶️","The Spiccoli"],["🧆","Pepperoni Balls"],["🧀","Cheese Bread"],["🍕","Detroit-Style"]];
+function iMatch(){
+  dom.style.display="grid";dom.className="mem";setL(["Moves","Pairs","Time"]);$("#tip").textContent="Flip two cards to find matching menu favorites.";
+  const n=[4,6,8][D],deck=MF.slice(0,n).flatMap(f=>[f,f]).sort(()=>Math.random()-.5);
+  let open=[],ok=0,mv=0,t=[75,90,105][D],busy=false;
+  dom.innerHTML=deck.map((f,i)=>`<button class="mc" data-i="${i}" aria-label="Card ${i+1}">U</button>`).join("");
+  const sc=()=>Math.max(0,ok*100-Math.max(0,mv-ok)*10+(ok===n?t*2:0)),upd=()=>hud([mv,ok+"/"+n,t]);
+  const end=()=>{busy=true;clearInterval(iv);setTimeout(()=>finish(sc()),600)};
+  dom.onclick=e=>{const c=e.target.closest(".mc");if(!c||busy||paused||c.classList.contains("up"))return;au();
+    const f=deck[+c.dataset.i];c.classList.add("up");c.innerHTML=f[0]+"<small>"+f[1]+"</small>";tone(520,.08);open.push(c);
+    if(open.length===2){mv++;const[a,b]=open;open=[];
+      if(deck[+a.dataset.i]===deck[+b.dataset.i]){ok++;a.classList.add("ok");b.classList.add("ok");sfx.ok();upd();if(ok===n)end()}
+      else{busy=true;sfx.bad();upd();setTimeout(()=>{[a,b].forEach(x=>{x.classList.remove("up");x.textContent="U"});busy=false},750)}}};
+  upd();iv=setInterval(()=>{if(paused)return;t--;upd();if(t<=0)end()},1000)}
+
+/* Game 4: Slice Rush */
+function iRush(){
+  dom.style.display="grid";dom.className="holes";setL(["Score","Combo","Time"]);$("#tip").textContent="Tap every 🍕 fast. Tapping 🔥 costs points. Combos multiply your score.";
+  dom.innerHTML=Array(9).fill('<button class="hole" aria-label="Slot"></button>').join("");
+  const hs=$$(".hole");let sc=0,cmb=0,ms=0,up=null;
+  const mul=()=>Math.min(5,1+(cmb/3|0)),upd=()=>hud([sc,"x"+mul(),Math.max(0,30-(ms/1000|0))]);
+  const clr=()=>{if(up){hs[up.i].textContent="";hs[up.i].classList.remove("on");up=null}};
+  const spawn=()=>{clr();const i=Math.random()*9|0,bad=Math.random()<[.2,.28,.36][D],me={i,bad};up=me;hs[i].textContent=bad?"🔥":"🍕";hs[i].classList.add("on");
+    setTimeout(()=>{if(up===me){if(!bad)cmb=0;clr();upd()}},[900,700,540][D])};
+  dom.onclick=e=>{const b=e.target.closest(".hole");if(!b||!up||paused||hs.indexOf(b)!==up.i)return;au();
+    if(up.bad){sc=Math.max(0,sc-10);cmb=0;sfx.bad()}else{cmb++;sc+=10*mul();tone(600+cmb*25,.1)}clr();upd()};
+  upd();iv=setInterval(()=>{if(paused)return;ms+=100;if(ms%[800,600,500][D]===0)spawn();upd();if(ms>=30000)finish(sc)},100)}
+</script>
+</body>
+</html>
